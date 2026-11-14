@@ -8,6 +8,22 @@
     color: #e2e8f0;
     overflow-x: hidden;
   }
+
+  [dir="rtl"] {
+    font-family: 'Noto Sans Arabic', 'Noto Nastaliq Urdu', system-ui, sans-serif;
+  }
+}
+
+/* Urdu typography refinement */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] p,
+[dir="rtl"] span,
+[dir="rtl"] button,
+[dir="rtl"] a {
+  line-height: 1.65;
 }
 
 /* Custom Scrollbar */
@@ -73,22 +89,4 @@
   background: linear-gradient(135deg, #00e5ff 0%, #8b5cf6 50%, #ec4899 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-}
-
-.gradient-border-btn {
-  position: relative;
-  background: linear-gradient(90deg, #00e5ff, #3b82f6);
-  padding: 1px;
-  border-radius: 9999px;
-  display: inline-flex;
-}
-
-.gradient-border-btn > span {
-  background: #080d1a;
-  border-radius: 9999px;
-  transition: background 0.2s;
-}
-
-.gradient-border-btn:hover > span {
-  background: transparent;
 }

@@ -1,15 +1,19 @@
 import React, { useState } from 'react';
-import { X, Send, CheckCircle2, Sparkles, Building, Mail, Phone, MessageSquare } from 'lucide-react';
+import { X, Send, CheckCircle2, Sparkles, MessageCircle } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { companyData } from '../data/companyData';
 
 export default function ContactModal({ isOpen, onClose, preselectedService = '' }) {
+  const { language, isRTL } = useLanguage();
+  const t = companyData[language];
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    company: '',
     phone: '',
-    service: preselectedService || 'Enterprise Software Engineering',
-    budget: '$25,000 - $50,000',
+    company: '',
+    service: preselectedService || (language === 'ur' ? 'بزنس مینجمنٹ سسٹمز (ERP / BMS)' : 'Business Management Systems (BMS / ERP)'),
+    budget: language === 'ur' ? 'مناسب بجٹ (آئیڈیا کے مطابق)' : '$500 - $1,500 / PKR 1.5 Lakh - 4 Lakh',
     message: ''
   });
 
@@ -17,11 +21,7 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Simulate instant secure submission
     setSubmitted(true);
-    setTimeout(() => {
-      // keep state visible for satisfaction
-    }, 500);
   };
 
   const handleReset = () => {
@@ -32,22 +32,26 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
       <div 
-        className="relative w-full max-w-2xl bg-navy-900 border border-cyan-500/30 rounded-2xl shadow-[0_0_50px_rgba(0,229,255,0.2)] overflow-hidden"
+        className="relative w-full max-w-2xl bg-navy-900 border border-cyan-500/30 rounded-2xl shadow-[0_0_50px_rgba(0,229,255,0.2)] overflow-hidden max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Glow header accents */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500" />
+        <div className="sticky top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 z-10" />
         <div className="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="p-6 sm:p-8">
+        <div className="p-5 sm:p-8">
           <div className="flex items-center justify-between pb-4 border-b border-slate-800">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-cyan-950/80 border border-cyan-500/30 text-cyan-400">
+              <div className="p-2.5 rounded-xl bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 shrink-0">
                 <Sparkles size={20} className="animate-spin-slow" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-white">Start Your Project Architecture</h3>
-                <p className="text-xs text-slate-400">Attar Projects Technical Solutions Group</p>
+                <h3 className="text-lg sm:text-xl font-bold text-white">
+                  {language === 'ur' ? 'اپنے پروجیکٹ کے بارے میں بات کریں' : 'Start Your Business Project'}
+                </h3>
+                <p className="text-xs text-slate-400">
+                  {language === 'ur' ? 'عطار پروجیکٹس تکنیکی ٹیم' : 'Attar Projects Technical Team'}
+                </p>
               </div>
             </div>
             <button
@@ -60,122 +64,130 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
           </div>
 
           {submitted ? (
-            <div className="py-12 text-center flex flex-col items-center">
+            <div className="py-10 text-center flex flex-col items-center">
               <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mb-4 animate-bounce">
                 <CheckCircle2 size={36} />
               </div>
-              <h4 className="text-2xl font-bold text-white mb-2">Request Transmitted Successfully</h4>
-              <p className="text-slate-300 max-w-md mb-6 text-sm">
-                Thank you, <span className="text-cyan-400 font-semibold">{formData.name || 'Partner'}</span>. Our Principal Solutions Architect will review your requirements and reach out within 4 business hours with an initial technical roadmap.
+              <h4 className="text-2xl font-bold text-white mb-2">
+                {language === 'ur' ? 'آپ کی معلومات موصول ہو گئی ہیں' : 'Message Transmitted Successfully'}
+              </h4>
+              <p className="text-slate-300 max-w-md mb-6 text-sm leading-relaxed">
+                {language === 'ur' ? (
+                  <>شکریہ <span className="text-cyan-400 font-semibold">{formData.name || 'محترم'}</span>! ہماری ٹیم آپ سے بہت جلد واٹس ایپ یا ای میل پر رابطہ کرے گی اور مکمل رہنمائی فراہم کرے گی۔</>
+                ) : (
+                  <>Thank you, <span className="text-cyan-400 font-semibold">{formData.name || 'Partner'}</span>. Our technical leads will review your request and get in touch within a few hours.</>
+                )}
               </p>
               <button
                 onClick={handleReset}
                 className="px-6 py-2.5 rounded-xl font-semibold bg-cyan-500 hover:bg-cyan-400 text-navy-950 transition-all shadow-[0_0_20px_rgba(0,229,255,0.4)]"
               >
-                Close & Continue Exploring
+                {language === 'ur' ? 'بند کریں' : 'Close Window'}
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Your Full Name *</label>
+                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                    {language === 'ur' ? 'آپ کا مکمل نام *' : 'Your Full Name *'}
+                  </label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Alex Morgan"
+                    placeholder={language === 'ur' ? 'مثلاً: علی رضا' : 'e.g. John Doe / Ali Khan'}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white placeholder-slate-500 text-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700 focus:border-cyan-400 text-white placeholder-slate-500 text-sm outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Business Email *</label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="alex@enterprise.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white placeholder-slate-500 text-sm outline-none transition-all"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Company / Organization</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Nexa Systems"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white placeholder-slate-500 text-sm outline-none transition-all"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Direct Phone</label>
+                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                    {language === 'ur' ? 'واٹس ایپ یا موبائل نمبر *' : 'WhatsApp or Phone Number *'}
+                  </label>
                   <input
                     type="tel"
-                    placeholder="+1 (555) 000-0000"
+                    required
+                    placeholder="+92 300 1234567"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white placeholder-slate-500 text-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700 focus:border-cyan-400 text-white placeholder-slate-500 text-sm outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Target Service Focus</label>
-                  <select
-                    value={formData.service}
-                    onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white text-sm outline-none transition-all"
-                  >
-                    <option value="Enterprise Software Engineering">Enterprise Software Engineering</option>
-                    <option value="Cloud Architecture & Migration">Cloud Architecture & Migration</option>
-                    <option value="AI & Machine Learning Systems">AI & Machine Learning Systems</option>
-                    <option value="DevOps & Site Reliability">DevOps & Site Reliability</option>
-                    <option value="Cybersecurity & Governance">Cybersecurity & Governance</option>
-                    <option value="Digital Product & UI/UX">Digital Product & UI/UX</option>
-                  </select>
+                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                    {language === 'ur' ? 'ای میل ایڈریس' : 'Email Address'}
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="yourname@business.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700 focus:border-cyan-400 text-white placeholder-slate-500 text-sm outline-none"
+                  />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1">Estimated Budget Range</label>
-                  <select
-                    value={formData.budget}
-                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white text-sm outline-none transition-all"
-                  >
-                    <option value="$15,000 - $30,000">$15,000 - $30,000</option>
-                    <option value="$30,000 - $75,000">$30,000 - $75,000</option>
-                    <option value="$75,000 - $150,000">$75,000 - $150,000</option>
-                    <option value="$150,000+">$150,000+ (Enterprise)</option>
-                  </select>
+                  <label className="block text-xs font-medium text-slate-300 mb-1">
+                    {language === 'ur' ? 'کمپنی یا دکان کا نام' : 'Company or Business Name'}
+                  </label>
+                  <input
+                    type="text"
+                    placeholder={language === 'ur' ? 'مثلاً: میٹرو ٹریڈرز' : 'e.g. Global Tech / Retail Store'}
+                    value={formData.company}
+                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700 focus:border-cyan-400 text-white placeholder-slate-500 text-sm outline-none"
+                  />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1">Project Brief & Objectives *</label>
+                <label className="block text-xs font-medium text-slate-300 mb-1">
+                  {language === 'ur' ? 'مطلوبہ سروس کا انتخاب کریں' : 'Select Required Service'}
+                </label>
+                <select
+                  value={formData.service}
+                  onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700 focus:border-cyan-400 text-white text-sm outline-none"
+                >
+                  {t.services.map((srv) => (
+                    <option key={srv.id} value={srv.title}>
+                      {srv.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1">
+                  {language === 'ur' ? 'پروجیکٹ کی تفصیل یا ضروریات *' : 'Brief Project Details *'}
+                </label>
                 <textarea
                   rows={3}
                   required
-                  placeholder="Describe your technical requirements, deadlines, or existing stack hurdles..."
+                  placeholder={
+                    language === 'ur' 
+                      ? 'اپنے بزنس کی ضرورت، فیچرز یا بجٹ کے بارے میں مختصر بتائیں...' 
+                      : 'Describe what features you need, deadlines, or existing problems...'
+                  }
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white placeholder-slate-500 text-sm outline-none transition-all resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-navy-850 border border-slate-700 focus:border-cyan-400 text-white placeholder-slate-500 text-sm outline-none resize-none"
                 />
               </div>
 
-              <div className="pt-2 flex items-center justify-between">
-                <span className="text-xs text-slate-400">Strict Non-Disclosure Guarantee (NDA ready)</span>
+              <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span className="text-[11px] text-slate-400">
+                  {language === 'ur' ? '🔒 100% راز داری اور بغیر کسی الجھن کے رہنمائی' : '🔒 100% Confidential & Free Consultation'}
+                </span>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-navy-950 transition-all shadow-[0_0_20px_rgba(0,229,255,0.4)]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-navy-950 transition-all shadow-[0_0_20px_rgba(0,229,255,0.4)] text-sm"
                 >
                   <Send size={16} />
-                  <span>Transmit Proposal</span>
+                  <span>{language === 'ur' ? 'پیغام بھیجیں' : 'Send Project Details'}</span>
                 </button>
               </div>
             </form>

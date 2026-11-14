@@ -27,3 +27,4 @@ export default function TechGridBackground({ children, className = "", variant =
     </div>
   );
 }
+

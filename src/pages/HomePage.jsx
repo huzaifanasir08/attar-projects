@@ -2,25 +2,24 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   ArrowRight, 
-  ArrowUpRight, 
   Sparkles, 
   ShieldCheck, 
   Cpu, 
-  Layers, 
-  Zap, 
   CheckCircle2, 
-  Terminal, 
   Building, 
   Database,
   MessageCircle,
-  PhoneCall,
   Laptop,
-  Smartphone
+  Smartphone,
+  Layers
 } from 'lucide-react';
 import TechGridBackground from '../components/TechGridBackground';
 import SectionHeading from '../components/SectionHeading';
 import AnimatedIcon from '../components/AnimatedIcon';
 import ContactModal from '../components/ContactModal';
+import TypewriterText from '../components/TypewriterText';
+import HumanGuarantee from '../components/HumanGuarantee';
+import SkeletonCard from '../components/SkeletonCard';
 import { useLanguage } from '../context/LanguageContext';
 import { companyData } from '../data/companyData';
 
@@ -29,10 +28,18 @@ export default function HomePage() {
   const t = companyData[language];
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('');
+  const [isSimulatingLoad, setIsSimulatingLoad] = useState(false);
 
   const openQuoteModal = (serviceTitle = '') => {
     setSelectedService(serviceTitle);
     setModalOpen(true);
+  };
+
+  const handleSimulateRefresh = () => {
+    setIsSimulatingLoad(true);
+    setTimeout(() => {
+      setIsSimulatingLoad(false);
+    }, 450);
   };
 
   return (
@@ -71,6 +78,14 @@ export default function HomePage() {
                   <>We Build <span className="gradient-text">Smart Business Software</span>, AI Chatbots & Modern Apps</>
                 )}
               </h1>
+
+              {/* Dynamic Typewriter Text */}
+              <div className="p-3 sm:p-4 rounded-2xl bg-navy-900/60 border border-slate-800/80 backdrop-blur-md">
+                <div className="text-xs text-slate-400 font-mono mb-1">
+                  {isRTL ? 'ہماری اہم مہارتیں:' : 'Core Engineering Focus:'}
+                </div>
+                <TypewriterText />
+              </div>
 
               {/* Subtext */}
               <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
@@ -123,16 +138,21 @@ export default function HomePage() {
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/90" />
                     <span className="ml-2 font-mono text-xs text-slate-400">attar-business-suite</span>
                   </div>
-                  <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
-                    ● ACTIVE
-                  </span>
+                  <button
+                    onClick={handleSimulateRefresh}
+                    title="Simulate live health ping"
+                    className="text-[11px] font-mono text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30 hover:bg-emerald-900 transition-colors flex items-center gap-1.5"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>LIVE PING</span>
+                  </button>
                 </div>
 
                 {/* Simulated Business Features */}
                 <div className="space-y-3 text-xs sm:text-sm">
                   
                   {/* Item 1 */}
-                  <div className="p-3 rounded-xl bg-navy-950/90 border border-slate-800 flex items-center justify-between">
+                  <div className="p-3 rounded-xl bg-navy-950/90 border border-slate-800 flex items-center justify-between group hover:border-cyan-500/30 transition-colors">
                     <div className="flex items-center gap-2.5">
                       <div className="p-2 rounded-lg bg-cyan-950/80 text-cyan-400">
                         <Building size={16} />
@@ -150,7 +170,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Item 2 */}
-                  <div className="p-3 rounded-xl bg-navy-950/90 border border-slate-800 flex items-center justify-between">
+                  <div className="p-3 rounded-xl bg-navy-950/90 border border-slate-800 flex items-center justify-between group hover:border-purple-500/30 transition-colors">
                     <div className="flex items-center gap-2.5">
                       <div className="p-2 rounded-lg bg-purple-950/80 text-purple-400">
                         <Cpu size={16} />
@@ -168,7 +188,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Item 3 */}
-                  <div className="p-3 rounded-xl bg-navy-950/90 border border-slate-800 flex items-center justify-between">
+                  <div className="p-3 rounded-xl bg-navy-950/90 border border-slate-800 flex items-center justify-between group hover:border-emerald-500/30 transition-colors">
                     <div className="flex items-center gap-2.5">
                       <div className="p-2 rounded-lg bg-emerald-950/80 text-emerald-400">
                         <Database size={16} />
@@ -231,6 +251,11 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
+          HUMAN TOUCH & SINCERE PERSONAL GUARANTEE
+          ========================================================================= */}
+      <HumanGuarantee />
+
+      {/* =========================================================================
           WHY CHOOSE US (Clear, simple advantages)
           ========================================================================= */}
       <section className="py-16 sm:py-24 relative border-t border-slate-800/80 bg-navy-950/40">
@@ -273,7 +298,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          CORE SERVICES SECTION (Summary Cards)
+          CORE SERVICES SECTION (Summary Cards with Skeleton Loader simulation)
           ========================================================================= */}
       <section className="py-16 sm:py-24 relative border-t border-slate-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -287,59 +312,63 @@ export default function HomePage() {
             }
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {t.services.slice(0, 6).map((service) => (
-              <div
-                key={service.id}
-                className="glass-panel glass-panel-hover p-6 sm:p-8 rounded-2xl border border-slate-800/80 relative flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-navy-900 border border-slate-800 flex items-center justify-center group-hover:border-cyan-400/50 group-hover:bg-cyan-950/40 transition-all">
-                      <AnimatedIcon name={service.icon} size={24} variant="cyan" />
+          {isSimulatingLoad ? (
+            <SkeletonCard type="service" count={6} />
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {t.services.slice(0, 6).map((service) => (
+                <div
+                  key={service.id}
+                  className="glass-panel glass-panel-hover p-6 sm:p-8 rounded-2xl border border-slate-800/80 relative flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="w-12 h-12 rounded-xl bg-navy-900 border border-slate-800 flex items-center justify-center group-hover:border-cyan-400/50 group-hover:bg-cyan-950/40 transition-all">
+                        <AnimatedIcon name={service.icon} size={24} variant="cyan" />
+                      </div>
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-mono uppercase bg-slate-900 text-cyan-300 border border-slate-800">
+                        {service.badge}
+                      </span>
                     </div>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-mono uppercase bg-slate-900 text-cyan-300 border border-slate-800">
-                      {service.badge}
-                    </span>
+
+                    <h3 className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
+                      {service.title}
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
+                      {service.shortDesc}
+                    </p>
+
+                    <ul className="space-y-1.5 mb-6">
+                      {service.features.slice(0, 3).map((feat, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs text-slate-300">
+                          <CheckCircle2 size={14} className="text-cyan-400 shrink-0 mt-0.5" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-cyan-300 transition-colors">
-                    {service.title}
-                  </h3>
+                  <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                    <Link
+                      to={`/services#${service.id}`}
+                      className="font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
+                    >
+                      <span>{isRTL ? 'تفصیلات دیکھیں' : 'View Full Details'}</span>
+                      <ArrowRight size={13} className={isRTL ? 'rotate-180' : ''} />
+                    </Link>
 
-                  <p className="text-xs sm:text-sm text-slate-400 leading-relaxed mb-5">
-                    {service.shortDesc}
-                  </p>
-
-                  <ul className="space-y-1.5 mb-6">
-                    {service.features.slice(0, 3).map((feat, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-slate-300">
-                        <CheckCircle2 size={14} className="text-cyan-400 shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    <button
+                      onClick={() => openQuoteModal(service.title)}
+                      className="text-slate-400 hover:text-white transition-colors font-medium"
+                    >
+                      {isRTL ? 'کوٹیشن لیں →' : 'Get Quote →'}
+                    </button>
+                  </div>
                 </div>
-
-                <div className="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                  <Link
-                    to={`/services#${service.id}`}
-                    className="font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
-                  >
-                    <span>{isRTL ? 'تفصیلات دیکھیں' : 'View Full Details'}</span>
-                    <ArrowRight size={13} className={isRTL ? 'rotate-180' : ''} />
-                  </Link>
-
-                  <button
-                    onClick={() => openQuoteModal(service.title)}
-                    className="text-slate-400 hover:text-white transition-colors font-medium"
-                  >
-                    {isRTL ? 'کوٹیشن لیں →' : 'Get Quote →'}
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
           <div className="mt-10 sm:mt-12 text-center">
             <Link
@@ -354,7 +383,7 @@ export default function HomePage() {
       </section>
 
       {/* =========================================================================
-          FEATURED PROJECTS SECTION (Summary)
+          FEATURED PROJECTS SECTION
           ========================================================================= */}
       <section className="py-16 sm:py-24 relative border-t border-slate-800/80 bg-navy-950/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

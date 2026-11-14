@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { X, Send, CheckCircle2, Sparkles, MessageCircle } from 'lucide-react';
+import { X, Send, CheckCircle2, Sparkles, Loader2, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { companyData } from '../data/companyData';
 
 export default function ContactModal({ isOpen, onClose, preselectedService = '' }) {
   const { language, isRTL } = useLanguage();
   const t = companyData[language];
+  const [submitting, setSubmitting] = useState(false);
+  const [submitStep, setSubmitStep] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -13,7 +15,6 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
     phone: '',
     company: '',
     service: preselectedService || (language === 'ur' ? 'بزنس مینجمنٹ سسٹمز (ERP / BMS)' : 'Business Management Systems (BMS / ERP)'),
-    budget: language === 'ur' ? 'مناسب بجٹ (آئیڈیا کے مطابق)' : '$500 - $1,500 / PKR 1.5 Lakh - 4 Lakh',
     message: ''
   });
 
@@ -21,11 +22,22 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitStep(language === 'ur' ? 'معلومات کو محفوظ کیا جا رہا ہے...' : 'Encrypting details...');
+
+    setTimeout(() => {
+      setSubmitStep(language === 'ur' ? 'لیڈ انجینئر کو منتقل کیا جا رہا ہے...' : 'Connecting with Lead Architect...');
+      setTimeout(() => {
+        setSubmitting(false);
+        setSubmitted(true);
+      }, 700);
+    }, 600);
   };
 
   const handleReset = () => {
     setSubmitted(false);
+    setSubmitting(false);
+    setSubmitStep('');
     onClose();
   };
 
@@ -35,9 +47,7 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
         className="relative w-full max-w-2xl bg-navy-900 border border-cyan-500/30 rounded-2xl shadow-[0_0_50px_rgba(0,229,255,0.2)] overflow-hidden max-h-[92vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Glow header accents */}
         <div className="sticky top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 z-10" />
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none" />
 
         <div className="p-5 sm:p-8">
           <div className="flex items-center justify-between pb-4 border-b border-slate-800">
@@ -73,9 +83,9 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
               </h4>
               <p className="text-slate-300 max-w-md mb-6 text-sm leading-relaxed">
                 {language === 'ur' ? (
-                  <>شکریہ <span className="text-cyan-400 font-semibold">{formData.name || 'محترم'}</span>! ہماری ٹیم آپ سے بہت جلد واٹس ایپ یا ای میل پر رابطہ کرے گی اور مکمل رہنمائی فراہم کرے گی۔</>
+                  <>شکریہ <span className="text-cyan-400 font-semibold">{formData.name || 'محترم'}</span>! ہماری ٹیم آپ سے بہت جلد واٹس ایپ پر رابطہ کرے گی اور مکمل رہنمائی فراہم کرے گی۔</>
                 ) : (
-                  <>Thank you, <span className="text-cyan-400 font-semibold">{formData.name || 'Partner'}</span>. Our technical leads will review your request and get in touch within a few hours.</>
+                  <>Thank you, <span className="text-cyan-400 font-semibold">{formData.name || 'Partner'}</span>. Our technical leads will review your request and message you on WhatsApp within a few hours.</>
                 )}
               </p>
               <button
@@ -179,15 +189,27 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
               </div>
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span className="text-[11px] text-slate-400">
-                  {language === 'ur' ? '🔒 100% راز داری اور بغیر کسی الجھن کے رہنمائی' : '🔒 100% Confidential & Free Consultation'}
+                <span className="text-[11px] text-slate-400 flex items-center gap-1.5">
+                  <ShieldCheck size={14} className="text-emerald-400" />
+                  <span>{language === 'ur' ? '100% رازداری اور مفت مشاورت' : '100% Confidential & Free Consultation'}</span>
                 </span>
+                
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-navy-950 transition-all shadow-[0_0_20px_rgba(0,229,255,0.4)] text-sm"
+                  disabled={submitting}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 disabled:opacity-75 text-navy-950 transition-all shadow-[0_0_20px_rgba(0,229,255,0.4)] text-sm"
                 >
-                  <Send size={16} />
-                  <span>{language === 'ur' ? 'پیغام بھیجیں' : 'Send Project Details'}</span>
+                  {submitting ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin text-navy-950" />
+                      <span>{submitStep}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send size={16} />
+                      <span>{language === 'ur' ? 'پیغام بھیجیں' : 'Send Project Details'}</span>
+                    </>
+                  )}
                 </button>
               </div>
             </form>

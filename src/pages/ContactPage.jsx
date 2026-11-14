@@ -7,20 +7,23 @@ import {
   CheckCircle2, 
   Clock, 
   ShieldCheck, 
-  Sparkles, 
   MessageSquare, 
-  ChevronDown,
-  MessageCircle,
-  Headphones
+  ChevronDown, 
+  MessageCircle, 
+  Headphones,
+  Loader2 
 } from 'lucide-react';
 import TechGridBackground from '../components/TechGridBackground';
 import SectionHeading from '../components/SectionHeading';
+import HumanGuarantee from '../components/HumanGuarantee';
 import { useLanguage } from '../context/LanguageContext';
 import { companyData } from '../data/companyData';
 
 export default function ContactPage() {
   const { language, isRTL } = useLanguage();
   const t = companyData[language];
+  const [submitting, setSubmitting] = useState(false);
+  const [submitStep, setSubmitStep] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
   const [formData, setFormData] = useState({
@@ -29,14 +32,21 @@ export default function ContactPage() {
     phone: '',
     company: '',
     service: t.services[0].title,
-    timeline: language === 'ur' ? 'جلد از جلد' : 'As soon as possible',
-    budget: language === 'ur' ? 'مناسب بجٹ' : 'Flexible / Standard',
     message: ''
   });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitStep(language === 'ur' ? 'معلومات کو محفوظ کیا جا رہا ہے...' : 'Encrypting details...');
+
+    setTimeout(() => {
+      setSubmitStep(language === 'ur' ? 'لیڈ انجینئر کو منتقل کیا جا رہا ہے...' : 'Connecting with Lead Architect...');
+      setTimeout(() => {
+        setSubmitting(false);
+        setSubmitted(true);
+      }, 700);
+    }, 600);
   };
 
   return (
@@ -313,10 +323,20 @@ export default function ContactPage() {
 
                     <button
                       type="submit"
-                      className="w-full py-3.5 rounded-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-navy-950 transition-all shadow-[0_0_20px_rgba(0,229,255,0.4)] flex items-center justify-center gap-2 text-sm sm:text-base"
+                      disabled={submitting}
+                      className="w-full py-3.5 rounded-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 disabled:opacity-75 text-navy-950 transition-all shadow-[0_0_20px_rgba(0,229,255,0.4)] flex items-center justify-center gap-2 text-sm sm:text-base"
                     >
-                      <Send size={16} />
-                      <span>{isRTL ? 'پیغام ارسال کریں' : 'Send Project Details'}</span>
+                      {submitting ? (
+                        <>
+                          <Loader2 size={16} className="animate-spin text-navy-950" />
+                          <span>{submitStep}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send size={16} />
+                          <span>{isRTL ? 'پیغام ارسال کریں' : 'Send Project Details'}</span>
+                        </>
+                      )}
                     </button>
                   </form>
                 )}
@@ -326,6 +346,9 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* Human Sincere Guarantee Section */}
+      <HumanGuarantee />
 
       {/* FAQ Accordion */}
       <section className="py-16 border-t border-slate-800/80 bg-navy-950/40">

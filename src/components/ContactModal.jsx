@@ -60,7 +60,7 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
                   {language === 'ur' ? 'اپنے پروجیکٹ کے بارے میں بات کریں' : 'Start Your Business Project'}
                 </h3>
                 <p className="text-xs text-slate-400">
-                  {language === 'ur' ? 'عطار پروجیکٹس تکنیکی ٹیم' : 'Attar Projects Technical Team'}
+                  Attar Projects Technical Team
                 </p>
               </div>
             </div>

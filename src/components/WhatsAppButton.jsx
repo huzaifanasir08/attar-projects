@@ -16,7 +16,7 @@ export default function WhatsAppButton() {
       <a
         href={`https://wa.me/${brand.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
           language === 'ur' 
-            ? 'السلام علیکم! میں عطار پروجیکٹس سے اپنے نئے پروجیکٹ کے بارے میں رہنمائی لینا چاہتا ہوں۔' 
+            ? 'السلام علیکم! میں Attar Projects سے اپنے نئے پروجیکٹ کے بارے میں رہنمائی لینا چاہتا ہوں۔' 
             : 'Hi Attar Projects, I would like to discuss a project with your team.'
         )}`}
         target="_blank"

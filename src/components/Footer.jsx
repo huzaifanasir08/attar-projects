@@ -32,7 +32,7 @@ export default function Footer() {
                 <Cpu className="w-5 h-5 animate-pulse-slow" />
               </div>
               <span className="text-xl font-extrabold tracking-tight text-white">
-                {isRTL ? 'عطار پروجیکٹس' : 'ATTAR PROJECTS'}
+                ATTAR <span className="text-cyan-400 font-light">PROJECTS</span>
               </span>
             </Link>
             

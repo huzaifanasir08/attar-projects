@@ -69,14 +69,10 @@ export default function Navbar() {
               </div>
               <div className="flex flex-col">
                 <span className="text-lg sm:text-xl font-extrabold tracking-tight text-white group-hover:text-cyan-300 transition-colors">
-                  {isRTL ? (
-                    <span>عطار <span className="text-cyan-400 font-light">پروجیکٹس</span></span>
-                  ) : (
-                    <span>ATTAR <span className="text-cyan-400 font-light">PROJECTS</span></span>
-                  )}
+                  ATTAR <span className="text-cyan-400 font-light">PROJECTS</span>
                 </span>
                 <span className="text-[10px] uppercase font-mono tracking-widest text-slate-400">
-                  {isRTL ? 'بزنس سافٹ ویئر اور AI سسٹمز' : 'Business Software & AI Solutions'}
+                  Business Software & AI Solutions
                 </span>
               </div>
             </Link>

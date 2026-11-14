@@ -87,3 +87,4 @@ export default function SkeletonCard({ type = "project", count = 3 }) {
     </div>
   );
 }
+

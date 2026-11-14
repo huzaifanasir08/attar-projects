@@ -172,7 +172,7 @@ export default function ProjectsPage() {
 
                       <div className="p-5 rounded-xl bg-navy-900/50 border border-slate-800 space-y-2">
                         <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider block">
-                          {isRTL ? '✅ عطار پروجیکٹس کا حل:' : '✅ The Attar Solution:'}
+                          {isRTL ? '✅ Attar Projects کا حل:' : '✅ The Attar Solution:'}
                         </span>
                         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                           {project.solution}

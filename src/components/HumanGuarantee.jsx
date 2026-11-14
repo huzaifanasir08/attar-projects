@@ -32,7 +32,7 @@ export default function HumanGuarantee() {
               </div>
 
               <h4 className="text-base sm:text-lg font-bold text-white">
-                {isRTL ? 'زید عطار' : 'Zaid Attar'}
+                Zaid Attar
               </h4>
               <p className="text-xs text-cyan-400 font-mono">
                 {isRTL ? 'بانی اور لیڈ انجینئر' : 'Founder & Lead Architect'}
@@ -60,7 +60,7 @@ export default function HumanGuarantee() {
 
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 {isRTL ? (
-                  <>ہم جانتے ہیں کہ اکثر کاروباری حضرات کو سافٹ ویئر کمپنیوں کے تاخیری رویے یا کال نہ اٹھانے کی پریشانی ہوتی ہے۔ عطار پروجیکٹس میں ہمارا بنیادی اصول یہ ہے کہ ہم ہر پروجیکٹ کے بعد 24 گھنٹے مدد کے لیے موجود رہتے ہیں۔ آپ کو واٹس ایپ پر حقیقی انسان جواب دیتا ہے، کوئی خودکار بوٹ نہیں۔</>
+                  <>ہم جانتے ہیں کہ اکثر کاروباری حضرات کو سافٹ ویئر کمپنیوں کے تاخیری رویے یا کال نہ اٹھانے کی پریشانی ہوتی ہے۔ Attar Projects میں ہمارا بنیادی اصول یہ ہے کہ ہم ہر پروجیکٹ کے بعد 24 گھنٹے مدد کے لیے موجود رہتے ہیں۔ آپ کو واٹس ایپ پر حقیقی انسان جواب دیتا ہے، کوئی خودکار بوٹ نہیں۔</>
                 ) : (
                   <>We know how frustrating it is when agencies disappear after receiving payment or hand off projects to inexperienced juniors. At Attar Projects, you get direct WhatsApp and phone access to our lead architects. If your POS, payment gateway, or server ever glitches, we jump on it immediately.</>
                 )}
@@ -96,3 +96,4 @@ export default function HumanGuarantee() {
     </section>
   );
 }
+

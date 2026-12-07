@@ -9,21 +9,27 @@
     overflow-x: hidden;
   }
 
-  [dir="rtl"] {
+  [dir="rtl"]:not([data-preview] *) {
     font-family: 'Noto Sans Arabic', 'Noto Nastaliq Urdu', system-ui, sans-serif;
   }
 }
 
-/* Urdu typography refinement */
-[dir="rtl"] h1,
-[dir="rtl"] h2,
-[dir="rtl"] h3,
-[dir="rtl"] h4,
-[dir="rtl"] p,
-[dir="rtl"] span,
-[dir="rtl"] button,
-[dir="rtl"] a {
+/* Urdu typography refinement (site only; live previews keep their own typography) */
+[dir="rtl"] h1:not([data-preview] *),
+[dir="rtl"] h2:not([data-preview] *),
+[dir="rtl"] h3:not([data-preview] *),
+[dir="rtl"] h4:not([data-preview] *),
+[dir="rtl"] p:not([data-preview] *),
+[dir="rtl"] span:not([data-preview] *),
+[dir="rtl"] button:not([data-preview] *),
+[dir="rtl"] a:not([data-preview] *) {
   line-height: 1.65;
+}
+
+/* Monospace in Urdu: keep Latin glyphs monospaced but let Urdu fall back to a font that
+   joins letters (the default stack reaches Courier New, which renders Urdu disconnected). */
+[dir="rtl"] .font-mono:not([data-preview] *) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Noto Sans Arabic', sans-serif;
 }
 
 /* Custom Scrollbar */

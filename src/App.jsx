@@ -10,9 +10,11 @@ import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import ProjectsPage from './pages/ProjectsPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
 import ContactPage from './pages/ContactPage';
+import PreviewShell from './preview/PreviewShell';
 
-export default function App() {
+function SiteLayout() {
   return (
     <LanguageProvider>
       <div className="min-h-screen flex flex-col bg-navy-950 text-slate-100 selection:bg-cyan-500 selection:text-navy-950">
@@ -25,6 +27,7 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/:id" element={<ProjectDetailPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
@@ -33,5 +36,15 @@ export default function App() {
         <WhatsAppButton />
       </div>
     </LanguageProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      {/* Live project previews: full-screen, outside the marketing site chrome */}
+      <Route path="/preview/:id/*" element={<PreviewShell />} />
+      <Route path="*" element={<SiteLayout />} />
+    </Routes>
   );
 }

@@ -6,7 +6,6 @@ import {
   X, 
   ArrowUpRight, 
   Sparkles,
-  Globe,
   MessageCircle
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -18,7 +17,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const location = useLocation();
-  const { language, toggleLanguage, isRTL } = useLanguage();
+  const { language, isRTL } = useLanguage();
   const t = companyData[language];
 
   useEffect(() => {
@@ -99,17 +98,6 @@ export default function Navbar() {
 
             {/* Right Action buttons */}
             <div className="flex items-center gap-2.5 sm:gap-4">
-              
-              {/* Language Switcher Pill (English / اردو) */}
-              <button
-                onClick={toggleLanguage}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-navy-900/90 border border-cyan-500/30 text-xs font-bold text-cyan-300 hover:border-cyan-400 hover:bg-cyan-950/50 transition-all shadow-sm"
-                title={language === 'en' ? 'اردو میں دیکھیں' : 'Switch to English'}
-              >
-                <Globe size={14} className="text-cyan-400 animate-spin-slow" />
-                <span>{language === 'en' ? '🇵🇰 اردو' : '🇬🇧 English'}</span>
-              </button>
-
               {/* Status pill (Desktop) */}
               <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs text-slate-300">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -139,7 +127,7 @@ export default function Navbar() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 px-4 pt-3 pb-6 bg-navy-950/98 backdrop-blur-2xl border-b border-cyan-500/20 shadow-2xl animate-fadeIn">
+          <div className="lg:hidden mt-3 px-4 pt-3 pb-6 bg-navy-950/95 backdrop-blur-2xl border-b border-cyan-500/20 shadow-2xl animate-fadeIn">
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => {
                 const active = isActive(link.path);

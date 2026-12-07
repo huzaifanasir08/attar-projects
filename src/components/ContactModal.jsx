@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, Send, CheckCircle2, Sparkles, Loader2, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { companyData } from '../data/companyData';
@@ -17,6 +18,14 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
     service: preselectedService || (language === 'ur' ? 'بزنس مینجمنٹ سسٹمز (ERP / BMS)' : 'Business Management Systems (BMS / ERP)'),
     message: ''
   });
+
+  // Lock page scroll behind the modal (important on phones).
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -41,10 +50,14 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
     onClose();
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+  // Rendered in a portal so page wrappers that create stacking contexts can't trap it under the navbar.
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-md animate-fadeIn"
+      onClick={onClose}
+    >
       <div 
-        className="relative w-full max-w-2xl bg-navy-900 border border-cyan-500/30 rounded-2xl shadow-[0_0_50px_rgba(0,229,255,0.2)] overflow-hidden max-h-[92vh] overflow-y-auto"
+        className="relative w-full max-w-2xl bg-navy-900 border border-cyan-500/30 rounded-2xl shadow-[0_0_50px_rgba(0,229,255,0.2)] overflow-hidden max-h-[94dvh] sm:max-h-[92vh] overflow-y-auto overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sticky top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 z-10" />
@@ -216,6 +229,7 @@ export default function ContactModal({ isOpen, onClose, preselectedService = '' 
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

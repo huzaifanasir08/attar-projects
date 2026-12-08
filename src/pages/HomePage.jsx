@@ -22,6 +22,7 @@ import HumanGuarantee from '../components/HumanGuarantee';
 import SkeletonCard from '../components/SkeletonCard';
 import { useLanguage } from '../context/LanguageContext';
 import { companyData } from '../data/companyData';
+import { getProjects } from '../data/projects';
 
 export default function HomePage() {
   const { language, isRTL } = useLanguage();
@@ -115,9 +116,9 @@ export default function HomePage() {
               </div>
 
               {/* Trust Strip */}
-              <div className="pt-5 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs text-slate-300 border-t border-slate-800/80">
+              <div className="pt-5 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-6 text-xs text-slate-300 border-t border-slate-800/80 text-start">
                 {t.trustBadges.slice(0, 3).map((badge, idx) => (
-                  <div key={idx} className="flex items-center gap-2">
+                  <div key={idx} className="flex items-start sm:items-center gap-2 max-w-full min-w-0">
                     <CheckCircle2 size={16} className="text-cyan-400 shrink-0" />
                     <span>{badge}</span>
                   </div>
@@ -166,7 +167,7 @@ export default function HomePage() {
                         </span>
                       </div>
                     </div>
-                    <span className="text-cyan-400 font-mono text-xs">Ready</span>
+                    <span className="shrink-0 whitespace-nowrap ms-2 text-cyan-400 font-mono text-xs">Ready</span>
                   </div>
 
                   {/* Item 2 */}
@@ -184,7 +185,7 @@ export default function HomePage() {
                         </span>
                       </div>
                     </div>
-                    <span className="text-purple-400 font-mono text-xs">24/7</span>
+                    <span className="shrink-0 whitespace-nowrap ms-2 text-purple-400 font-mono text-xs">24/7</span>
                   </div>
 
                   {/* Item 3 */}
@@ -202,7 +203,7 @@ export default function HomePage() {
                         </span>
                       </div>
                     </div>
-                    <span className="text-emerald-400 font-mono text-xs">Offline OK</span>
+                    <span className="shrink-0 whitespace-nowrap ms-2 text-emerald-400 font-mono text-xs">Offline OK</span>
                   </div>
 
                   {/* Device Platforms Strip */}
@@ -392,13 +393,13 @@ export default function HomePage() {
             title={isRTL ? 'کامیاب پروجیکٹس جن پر ہمیں فخر ہے' : 'Real Projects, Real Business Impact'}
             subtitle={
               isRTL 
-                ? 'دیکھیں کہ کس طرح ہمارے تیار کردہ سسٹمز نے ریٹیل اسٹورز، کمپنیوں اور سروسز کے کام کو تیز اور منافع بخش بنایا۔' 
-                : 'See how our software, POS, and AI chatbots helped companies automate operations and increase sales.'
+                ? 'ہمارے بنائے ہوئے حقیقی سسٹمز دیکھیں۔ کسی بھی پروجیکٹ کو کھول کر اس کی اسکرینز دیکھیں یا لائیو پریویو آزمائیں۔' 
+                : 'Real systems we designed and shipped. Open any project to explore its screens, or try the live preview.'
             }
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {t.projects.slice(0, 3).map((project) => (
+            {getProjects(language).slice(0, 3).map((project) => (
               <div 
                 key={project.id}
                 className="glass-panel glass-panel-hover rounded-2xl border border-slate-800/80 overflow-hidden flex flex-col group"
@@ -407,7 +408,8 @@ export default function HomePage() {
                   <img 
                     src={project.image} 
                     alt={project.title} 
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" 
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent" />
                   <div className="absolute top-3 right-3">
@@ -445,7 +447,7 @@ export default function HomePage() {
                   </div>
 
                   <Link
-                    to={`/projects#${project.id}`}
+                    to={`/projects/${project.id}`}
                     className="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-cyan-400 hover:text-cyan-300"
                   >
                     <span>{isRTL ? 'پورا کیس اسٹڈی پڑھیں' : 'Read Full Case Study'}</span>

@@ -2,8 +2,13 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const LanguageContext = createContext();
 
+// The site is English-only for now. The Urdu content is kept in the data files;
+// set this to true (and restore the switcher in Navbar.jsx) to re-enable it.
+const URDU_ENABLED = false;
+
 export function LanguageProvider({ children }) {
   const [language, setLanguageState] = useState(() => {
+    if (!URDU_ENABLED) return 'en';
     return localStorage.getItem('attar_lang') || 'en';
   });
 
@@ -17,11 +22,12 @@ export function LanguageProvider({ children }) {
   }, [language, dir]);
 
   const toggleLanguage = () => {
+    if (!URDU_ENABLED) return;
     setLanguageState((prev) => (prev === 'en' ? 'ur' : 'en'));
   };
 
   const setLanguage = (lang) => {
-    if (lang === 'en' || lang === 'ur') {
+    if (lang === 'en' || (URDU_ENABLED && lang === 'ur')) {
       setLanguageState(lang);
     }
   };
@@ -40,4 +46,3 @@ export function useLanguage() {
   }
   return context;
 }
-

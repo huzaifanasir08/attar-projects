@@ -68,11 +68,11 @@ export default function TypewriterText() {
   }, [displayText, isDeleting, phraseIndex, typingSpeed, phrases]);
 
   return (
-    <div className="inline-flex items-center gap-1 min-h-[32px] sm:min-h-[40px]">
-      <span className="text-cyan-300 font-bold text-base sm:text-2xl font-mono">
+    <div className="flex items-center justify-center lg:justify-start gap-1 min-h-[28px] sm:min-h-[40px] max-w-full">
+      <span className="min-w-0 text-cyan-300 font-bold text-sm sm:text-xl lg:text-2xl font-mono break-words">
         {displayText}
       </span>
-      <span className="w-2.5 h-6 sm:h-7 bg-cyan-400 inline-block animate-pulse ml-0.5" />
+      <span className="shrink-0 w-2 sm:w-2.5 h-5 sm:h-7 bg-cyan-400 inline-block animate-pulse ml-0.5" />
     </div>
   );
 }
